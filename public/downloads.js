@@ -2,7 +2,7 @@
 // Leave a link empty ("") to show that tool's Download Installer button as disabled.
 var DOWNLOADS = {
   factorstrat: "https://simonkuchernam-my.sharepoint.com/:u:/g/personal/sofia_moreno_simon-kucher_com/IQCnhKTgyUPiQ4ozTrSkZff5ARzNOYaXJsbNOiRRVpOHovY?e=g3jP2f&download=1",
-  quickwins: "https://simonkuchernam-my.sharepoint.com/:u:/g/personal/sofia_moreno_simon-kucher_com/IQB1r2fUb_lESYVgGaxSffnpARtFgg7BDk0cLOBOByeFN78?e=FhxDKq&download=1",
+  quickwins: "https://simonkuchernam-my.sharepoint.com/:u:/g/personal/sofia_moreno_simon-kucher_com/IQBfmvGyZoS_S4EbO9_057Q_AWf3dlkqICtEou2BhF76jr4?e=GewDDw&download=1",
   compol: ""
 };
 
