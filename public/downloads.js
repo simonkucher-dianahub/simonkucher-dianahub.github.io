@@ -6,9 +6,11 @@ var DOWNLOADS = {
   compol: ""
 };
 
-// Version shown on each Download Installer button. Leave out a tool to show no version.
+// Version shown on Download Installer buttons marked data-show-version (the tool pages).
+// Leave out a tool to show no version.
 var VERSIONS = {
-  factorstrat: "0.4.6-beta" // auto-updated by scripts/publish-factorstrat.sh
+  factorstrat: "0.4.6-beta", // auto-updated by scripts/publish-installers.sh
+  quickwins: "0.4.2-beta" // auto-updated by scripts/publish-installers.sh
 };
 
 // Point every <a data-download="tool"> at its installer link
@@ -17,7 +19,7 @@ document.addEventListener("DOMContentLoaded", function () {
     var tool = link.getAttribute("data-download");
     var url = DOWNLOADS[tool];
     var version = VERSIONS[tool];
-    if (url && version) {
+    if (url && version && link.hasAttribute("data-show-version")) {
       var label = document.createElement("span");
       label.className = "download-version";
       label.textContent = "v" + version;

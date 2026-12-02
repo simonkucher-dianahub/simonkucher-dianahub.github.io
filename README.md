@@ -38,28 +38,35 @@ One-time setup: in the GitHub repo, go to **Settings → Pages** and set **Sourc
    ```
 
 7. Commit and push to GitLab. The mirror and the Pages workflow publish the change.
-### FactorStrat: automatic
 
-FactorStrat is published automatically. Its link points to a fixed file,
-`local_factorstrat_installer.zip`, in the synced OneDrive folder
-`OneDrive - Simon-Kucher/dianahub/factorstrat`. Its contents get overwritten on each
-release, so the link and its share settings never change.
+### FactorStrat and QuickWins: automatic
 
-1. Save the release zip into that folder as `local_factorstrat-<version>.zip`
-   (for example `local_factorstrat-0.4.7-beta.zip`).
-2. Within about 5 minutes, [`scripts/publish-factorstrat.sh`](scripts/publish-factorstrat.sh)
-   copies it over `local_factorstrat_installer.zip` (your versioned copy is kept),
-   updates the version shown on the site in `public/downloads.js`, then commits and
-   pushes to `main`.
+FactorStrat and QuickWins are published automatically. Each link points to a fixed
+file in the synced OneDrive folder `OneDrive - Simon-Kucher/dianahub/<tool>`. Its
+contents get overwritten on each release, so the link and its share settings never change.
+
+| Tool | Folder | Save new releases as | Fixed file (the share link) |
+| --- | --- | --- | --- |
+| FactorStrat | `factorstrat` | `local_factorstrat-<version>.zip` | `local_factorstrat_installer.zip` |
+| QuickWins | `quickwins` | `quickwin_local-<version>.zip` | `quickwin_local_installer.zip` |
+
+1. Save the release zip into the tool's folder, e.g. `local_factorstrat-0.4.7-beta.zip`.
+2. Within about 5 minutes, [`scripts/publish-installers.sh`](scripts/publish-installers.sh)
+   copies it over the fixed file (your versioned copy is kept), updates the version
+   shown on the site in `public/downloads.js`, then commits and pushes to `main`.
 
 It runs every 5 minutes from the Windows Task Scheduler task **DianaHub\Publish
-FactorStrat** while you're logged in. To run it by hand from WSL:
+Installers** whenever you're logged in. Nothing needs starting after a restart. To
+run it by hand from WSL:
 
 ```bash
-scripts/publish-factorstrat.sh            # or --dry-run to only report
+scripts/publish-installers.sh            # or --dry-run to only report
 ```
 
-The log is at `~/.local/state/dianahub/publish-factorstrat.log` (in WSL). The script
+To add a tool, add a line to `TOOLS` in the script and a matching
+`// auto-updated by scripts/publish-installers.sh` line in `VERSIONS` in `downloads.js`.
+
+The log is at `~/.local/state/dianahub/publish-installers.log` (in WSL). The script
 uses Windows' `ssh.exe` to push, so it uses your Windows SSH key. It only commits
 `public/downloads.js`, and stops if the repo isn't on `main` or that file has
 uncommitted edits.
