@@ -78,9 +78,28 @@
 
           <section class="tool-panel">
             <h2>Description</h2>
-            <p>FactorStrat breaks down the change in revenue or margin between two periods into the drivers behind
-              it, such as price, volume, mix and cost. It turns raw transaction data into a clear bridge that shows
-              how much each factor contributed, so teams can see what actually moved the numbers and where to act.</p>
+            <p>FactorStrat explains why revenue, margin or margin % changed between two periods. It splits the
+              change into factors such as price, volume, discounts, mix and costs, and shows the result as a
+              waterfall, so teams can see what actually moved the numbers and where to act.</p>
+            <p>You create a project, upload your transaction data and say which column holds what: sales entity,
+              product, revenue, quantity, costs, discounts and periods. Then you create runs on that dataset, each
+              comparing two periods. Rows that can't be split, such as a product sold in only one of the periods,
+              go into special buckets of their own.</p>
+            <ul>
+              <li><strong>Waterfall</strong> shows each factor's impact, at the level of detail you choose. You can
+                break a bar down into the factors under it, or group bars together.</li>
+              <li><strong>Drivers</strong> sorts the same steps from the largest gain to the largest loss.</li>
+              <li><strong>Change by group</strong> splits the change for each region, brand or other column, with a
+                summary table.</li>
+              <li><strong>Product mix</strong> shows how the mix effect splits across product levels.</li>
+              <li><strong>Filters</strong> narrow a finished run to some sales entities or products, without
+                computing it again.</li>
+            </ul>
+            <p>Each run also saves its results as tables in the project folder, ready for Power BI. Datasets and
+              their column setup can be shared with colleagues, and files too large for a laptop can be computed on
+              a server and imported back.</p>
+            <p>FactorStrat runs on your own computer and saves your projects in Documents\FactorStrat, so
+              reinstalling or updating the app never deletes your work.</p>
           </section>
         </div>
 
