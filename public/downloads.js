@@ -9,7 +9,7 @@ var DOWNLOADS = {
 // Version shown on Download Installer buttons marked data-show-version (the tool pages).
 // Leave out a tool to show no version.
 var VERSIONS = {
-  factorstrat: "0.4.6-beta", // auto-updated by scripts/publish-installers.sh
+  factorstrat: "0.4.7-beta", // auto-updated by scripts/publish-installers.sh
   quickwins: "0.4.2-beta" // auto-updated by scripts/publish-installers.sh
 };
 
