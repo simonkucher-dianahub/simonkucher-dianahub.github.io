@@ -1124,7 +1124,16 @@ html {
   color: var(--charcoal-muted);
   font-size: 13px;
   line-height: 1.5;
-  padding: 14px 20px;
+  padding: 0;
+}
+
+.tool-checksum > :not(summary) {
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.tool-checksum > :last-child:not(summary) {
+  margin-bottom: 14px;
 }
 
 .tool-checksum summary {
@@ -1136,7 +1145,7 @@ html {
   font-weight: 700;
   gap: 6px;
   list-style: none;
-  width: fit-content;
+  padding: 14px 20px;
 }
 
 .tool-checksum summary::-webkit-details-marker {
@@ -1162,7 +1171,7 @@ html {
 }
 
 .tool-checksum[open] summary {
-  margin-bottom: 8px;
+  padding-bottom: 8px;
 }
 
 .tool-checksum-row {
