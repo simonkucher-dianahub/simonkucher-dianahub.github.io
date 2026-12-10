@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="../style.css">
   <script src="../downloads.js"></script>
   <script>
-    // Swap missing credit headshots for the default silhouette
     document.addEventListener("error", function (event) {
       var img = event.target;
       if (img.tagName !== "IMG" || !img.closest(".tool-credit")) return;
@@ -128,14 +127,6 @@
           </section>
           <section class="tool-panel">
             <h2>Credits</h2>
-            <!-- Add one <li> per person:
-                 <li class="tool-credit">
-                   <img src="../assets/headshots/first_last.png" alt="">
-                   <div>
-                     <p class="tool-credit-name">First Last</p>
-                     <p class="tool-credit-role">Role on this tool</p>
-                   </div>
-                 </li> -->
             <ul class="tool-credits">
               <li class="tool-credit">
                 <img src="../assets/headshots/carlos_sink.jpg" alt="">
@@ -169,6 +160,19 @@
             <p class="tool-credits-empty">Credits coming soon.</p>
           </section>
         </aside>
+      </div>
+
+      <div class="tool-page-inner tool-detail-bottom">
+        <details class="tool-panel tool-checksum" data-checksum="factorstrat" hidden>
+          <summary>Checksum</summary>
+          <div class="tool-checksum-row">
+            <span>SHA-256 of the<span class="tool-checksum-version"></span> installer:</span>
+            <code class="tool-checksum-value"></code>
+            <button type="button" class="tool-checksum-copy">Copy</button>
+          </div>
+          <p class="tool-checksum-help">To check your download, run this in PowerShell and compare:
+            <code>Get-FileHash local_factorstrat_installer.zip</code></p>
+        </details>
       </div>
     </div>
   </main>

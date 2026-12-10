@@ -65,6 +65,9 @@ scripts/publish-installers.sh            # or --dry-run to only report
 
 To add a tool, add a line to `TOOLS` in the script and a matching
 `// auto-updated by scripts/publish-installers.sh` line in `VERSIONS` in `downloads.js`.
+To also publish its SHA-256 (shown in a Checksum panel on the tool page), add a
+`// auto-updated by scripts/publish-installers.sh (sha256)` line in `CHECKSUMS` and a
+`data-checksum="<tool>"` panel to its page (copy the one in `tools/factorstrat.html`).
 
 The log is at `~/.local/state/dianahub/publish-installers.log` (in WSL). The script
 uses Windows' `ssh.exe` to push, so it uses your Windows SSH key. It only commits

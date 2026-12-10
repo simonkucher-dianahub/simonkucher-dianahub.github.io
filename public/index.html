@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="style.css">
   <script src="downloads.js"></script>
   <script>
-    // Swap missing team headshots for the default silhouette
     document.addEventListener("error", function (event) {
       var img = event.target;
       if (img.tagName !== "IMG" || !img.closest(".team-member")) return;
@@ -18,8 +17,6 @@
       img.alt = "";
     }, true);
 
-    // "Send an email" copies the address instead of opening the mail app.
-    // navigator.clipboard needs https or localhost, so fall back to execCommand on the intranet host.
     function copyText(text) {
       if (navigator.clipboard && window.isSecureContext) {
         return navigator.clipboard.writeText(text);
@@ -53,7 +50,6 @@
           link.classList.remove("is-copied");
         }, 2000);
       }, function () {
-        // Copying is blocked: open the mail app as before
         window.location.href = link.href;
       });
     });
@@ -61,7 +57,6 @@
 </head>
 
 <body>
-  <!-- Sticky navbar: takes no space in the flow, so it floats over the first hero -->
   <header class="navbar site-nav">
     <div class="site-nav-bar">
       <div class="container navbar-inner">
@@ -79,7 +74,6 @@
   </header>
 
   <main>
-    <!-- Tools -->
     <section id="tools" aria-label="Tools">
       <div class="hero hero-home">
         <svg class="hero-diamonds" viewBox="0 0 1300 600" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
@@ -151,7 +145,6 @@
       </div>
     </section>
 
-    <!-- About Diana -->
     <section id="about" aria-labelledby="about-heading">
       <div class="page-body page-body-diamonds section-alt">
         <div class="container">
@@ -299,7 +292,6 @@
       </div>
     </section>
 
-    <!-- Need help? -->
     <section id="help" aria-labelledby="help-heading">
       <div class="page-body">
         <div class="container">
@@ -396,7 +388,6 @@
   </footer>
 
   <script>
-    // Tool search
     (function () {
       var input = document.getElementById("tool-search");
       var cards = document.querySelectorAll(".tool-card");
@@ -416,7 +407,6 @@
       });
     })();
 
-    // Sticky navbar: solid once the page scrolls, and the link for the section in view is highlighted
     (function () {
       var root = document.documentElement;
       var nav = document.querySelector(".site-nav");
@@ -426,7 +416,6 @@
         return document.querySelector(link.getAttribute("href"));
       });
 
-      // The first hero leaves room for the full-size bar; anchors land just below the compact one
       function measure() {
         var stuck = nav.classList.contains("is-stuck");
         nav.classList.add("no-transition");
@@ -435,20 +424,18 @@
         nav.classList.add("is-stuck");
         root.style.setProperty("--nav-stuck-h", bar.offsetHeight + "px");
         nav.classList.toggle("is-stuck", stuck);
-        bar.offsetHeight; // apply the restored state before transitions come back
+        bar.offsetHeight;
         nav.classList.remove("no-transition");
       }
 
       function update() {
         nav.classList.toggle("is-stuck", window.scrollY > 0);
 
-        // The current section is the last one whose top has passed a line a third of the way down
         var line = window.innerHeight / 3;
         var current = 0;
         sections.forEach(function (section, i) {
           if (section.getBoundingClientRect().top <= line) current = i;
         });
-        // At the very bottom, the last (short) section counts as current
         if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) current = sections.length - 1;
 
         links.forEach(function (link, i) {
@@ -473,7 +460,6 @@
       }
 
       window.addEventListener("resize", remeasure);
-      // The web font can change the bar's height once it loads
       window.addEventListener("load", remeasure);
 
       measure();

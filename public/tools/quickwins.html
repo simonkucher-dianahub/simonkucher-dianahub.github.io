@@ -9,7 +9,6 @@
   <link rel="stylesheet" href="../style.css">
   <script src="../downloads.js"></script>
   <script>
-    // Swap missing credit headshots for the default silhouette
     document.addEventListener("error", function (event) {
       var img = event.target;
       if (img.tagName !== "IMG" || !img.closest(".tool-credit")) return;
@@ -71,9 +70,6 @@
     <div class="container">
       <div class="tool-page-inner tool-detail-grid">
         <div class="tool-main">
-          <!-- To add the demo, replace the placeholder inside with:
-               <iframe src="..." scrolling="no" allowfullscreen title="..."></iframe>
-               (use the src from SharePoint's Embed dialog) -->
           <div class="tool-video" id="demo-video">
             <svg class="tool-video-mark" viewBox="0 0 40 40" aria-hidden="true">
               <path fill-rule="evenodd" d="M20 2a18 18 0 1 1 0 36a18 18 0 1 1 0-36z M20 5a15 15 0 1 0 0 30a15 15 0 1 0 0-30z M16 13l12 7-12 7z" />
@@ -136,14 +132,6 @@
           </section>
           <section class="tool-panel">
             <h2>Credits</h2>
-            <!-- Add one <li> per person:
-                 <li class="tool-credit">
-                   <img src="../assets/headshots/first_last.png" alt="">
-                   <div>
-                     <p class="tool-credit-name">First Last</p>
-                     <p class="tool-credit-role">Role on this tool</p>
-                   </div>
-                 </li> -->
             <ul class="tool-credits">
 
               <li class="tool-credit">
@@ -171,6 +159,19 @@
             <p class="tool-credits-empty">Credits coming soon.</p>
           </section>
         </aside>
+      </div>
+
+      <div class="tool-page-inner tool-detail-bottom">
+        <details class="tool-panel tool-checksum" data-checksum="quickwins" hidden>
+          <summary>Checksum</summary>
+          <div class="tool-checksum-row">
+            <span>SHA-256 of the<span class="tool-checksum-version"></span> installer:</span>
+            <code class="tool-checksum-value"></code>
+            <button type="button" class="tool-checksum-copy">Copy</button>
+          </div>
+          <p class="tool-checksum-help">To check your download, run this in PowerShell and compare:
+            <code>Get-FileHash quickwin_local_installer.zip</code></p>
+        </details>
       </div>
     </div>
   </main>

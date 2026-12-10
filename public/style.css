@@ -44,8 +44,6 @@ body {
   width: 100%;
 }
 
-/* Hero: full-height dark blue gradient with navbar laid over it */
-
 .hero {
   background:
     radial-gradient(ellipse 75% 65% at 55% 22%, rgba(70, 115, 165, 0.5) 0%, rgba(70, 115, 165, 0.32) 25%, rgba(70, 115, 165, 0.14) 50%, rgba(70, 115, 165, 0.04) 75%, rgba(70, 115, 165, 0) 100%),
@@ -75,8 +73,6 @@ body {
   stroke-width: 1;
   vector-effect: non-scaling-stroke;
 }
-
-/* Navbar */
 
 .navbar {
   position: relative;
@@ -147,8 +143,6 @@ body {
   color: var(--night);
 }
 
-/* Single-scroll home page: sections jump-linked from the navbar */
-
 html {
   scroll-padding-top: var(--nav-stuck-h, 72px);
 }
@@ -159,8 +153,6 @@ html {
   }
 }
 
-/* The sticky navbar takes no height, so it floats over the first hero and nothing
-   below it moves when it shrinks on scroll */
 .site-nav {
   height: 0;
   position: sticky;
@@ -199,12 +191,9 @@ html {
   transition: none !important;
 }
 
-/* Room for the full-size navbar floating over the top of the first hero */
 .hero-home {
   padding-top: var(--nav-h, 104px);
 }
-
-/* Hero content */
 
 .hero-content {
   align-items: flex-start;
@@ -248,15 +237,14 @@ html {
 .download-version {
   font-size: 0.8em;
   font-weight: 400;
-  margin-left: -4px; /* sit a little closer to the label than the button's gap */
+  margin-left: -4px;
   opacity: 0.8;
 }
 
-/* Hero "Learn more": white outline, matching the navbar's "Need help?" button */
 .hero-content .btn-primary {
   background-color: transparent;
   border: 1px solid #ffffff;
-  padding: 11px 15px; /* 1px less than .btn-primary to make room for the border */
+  padding: 11px 15px;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
@@ -276,7 +264,6 @@ html {
   width: 18px;
 }
 
-/* Section title at the top of the About and Help sections on the home page */
 .section-heading {
   font-size: clamp(30px, 3.6vw, 48px);
   font-weight: 700;
@@ -285,14 +272,10 @@ html {
   margin: 0 0 clamp(24px, 4vh, 48px);
 }
 
-/* Tinted background that sets the About section apart from the white sections around it */
 .page-body.section-alt {
   background-color: #c9daf0;
 }
 
-/* Tool detail pages: compact hero with the page title, white body below */
-
-/* Header and body share one centred column so their left edges line up */
 .page-inner {
   margin: 0 auto;
   max-width: 1080px;
@@ -321,11 +304,6 @@ html {
   line-height: 1.6;
   padding: clamp(32px, 6vh, 72px) 0 clamp(64px, 12vh, 160px);
 }
-
-/* Faint dark outline diamonds on the white body, on the hero's grid and line style
-   but in their own shapes: a zigzag on the left edge beside the Solutions team row,
-   then a pyramid at the bottom right that the footer cuts in half. Both sit where
-   only (opaque) cards are, so no lines cross the text. */
 
 .page-body-diamonds {
   overflow: hidden;
@@ -374,8 +352,6 @@ html {
   max-width: 820px;
 }
 
-/* About page intro: title and text beside the Diana photo, stacked on narrow screens */
-
 .about-intro {
   align-items: stretch;
   display: grid;
@@ -391,8 +367,6 @@ html {
   margin-bottom: 0;
 }
 
-/* The photo fills the full height of the title + text column: the image is taken out of
-   the flow so it never makes the row taller, and the caption hangs just below it */
 .about-intro-photo {
   margin: 0;
   position: relative;
@@ -403,7 +377,7 @@ html {
   height: 100%;
   inset: 0;
   object-fit: cover;
-  object-position: 50% 30%; /* keep the statue in frame when trimming */
+  object-position: 50% 30%;
   position: absolute;
   width: 100%;
 }
@@ -423,7 +397,6 @@ html {
     grid-template-columns: 1fr;
   }
 
-  /* Stacked: no text beside it to match, so the photo goes back to its own 3:2 shape */
   .about-intro-photo img {
     aspect-ratio: 3 / 2;
     height: auto;
@@ -434,8 +407,6 @@ html {
     position: static;
   }
 }
-
-/* About page team */
 
 .team-heading {
   font-size: clamp(26px, 2.8vw, 36px);
@@ -488,8 +459,6 @@ html {
   margin-top: 6px;
 }
 
-/* Photo cards, shared by every group; partial rows stay centered */
-
 .team-grid {
   --team-cols: 5;
   display: flex;
@@ -511,7 +480,6 @@ html {
   transition: box-shadow 0.2s ease;
 }
 
-/* Photo fades into the card so the text sits on the shoulders, not the face */
 .team-member img {
   aspect-ratio: 1;
   background-color: #e4e6eb;
@@ -551,8 +519,6 @@ html {
 .team-member:hover::after {
   border: 2px solid var(--brand-pink);
 }
-
-/* Help page: one panel per topic, each with its contact person */
 
 .help-grid {
   display: grid;
@@ -619,7 +585,6 @@ html {
   margin: 0 0 24px;
 }
 
-/* Person row is pushed down so both panels' buttons line up */
 .help-person {
   align-items: center;
   border-top: 1px solid var(--line);
@@ -653,7 +618,6 @@ html {
   margin: 2px 0 0;
 }
 
-/* Buttons fill the row, so a narrow panel stacks them full width instead of leaving a ragged wrap */
 .help-option .contact-actions > a {
   flex: 1 1 auto;
   gap: 12px;
@@ -692,8 +656,6 @@ html {
   justify-content: center;
 }
 
-/* Tool cards */
-
 .tools {
   background-color: #ffffff;
   color: var(--charcoal);
@@ -701,9 +663,6 @@ html {
   padding: clamp(24px, 4vh, 96px) 0 clamp(112px, 18vh, 240px);
 }
 
-/* Search bar and cards share one centred column so their left edges line up.
-   The column is exactly as wide as the cards that fit (3, 2 or 1), so the row stays centred.
-   Breakpoints = column width + the container's side padding (64px each side above 900px). */
 .tools-inner {
   margin: 0 auto;
   max-width: calc(400px * 3 + 20px * 2);
@@ -796,8 +755,6 @@ html {
   grid-template-columns: repeat(auto-fit, minmax(0, 400px));
 }
 
-/* Store-style app tiles */
-
 .tool-card {
   background-color: #f6f6f8;
   border: 1px solid rgba(27, 35, 41, 0.06);
@@ -807,7 +764,7 @@ html {
   display: grid;
   grid-template-columns: 108px 1fr;
   grid-template-rows: min-content min-content 1fr;
-  height: calc(108px + 40px); /* icon height + padding: buttons line up with the icon's bottom edge */
+  height: calc(108px + 40px);
   overflow: hidden;
   padding: 20px;
   position: relative;
@@ -856,7 +813,6 @@ html {
   overflow: hidden;
 }
 
-/* The title link stretches over the whole card; the buttons sit above it */
 .tool-link {
   color: inherit;
   text-decoration: none;
@@ -940,13 +896,10 @@ html {
   background-color: transparent;
 }
 
-/* Tool detail pages */
-
 .hero-compact {
   min-height: 0;
 }
 
-/* Header and body share one centred column so their left edges line up */
 .tool-page-inner {
   margin: 0 auto;
   max-width: 1200px;
@@ -1163,6 +1116,100 @@ html {
   font-weight: 400;
 }
 
+.tool-detail-bottom {
+  margin-top: 24px;
+}
+
+.tool-panel.tool-checksum {
+  color: var(--charcoal-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 14px 20px;
+}
+
+.tool-checksum summary {
+  align-items: center;
+  color: var(--charcoal);
+  cursor: pointer;
+  display: flex;
+  font-size: 14px;
+  font-weight: 700;
+  gap: 6px;
+  list-style: none;
+  width: fit-content;
+}
+
+.tool-checksum summary::-webkit-details-marker {
+  display: none;
+}
+
+.tool-checksum summary::before {
+  border-bottom: 1.5px solid currentColor;
+  border-right: 1.5px solid currentColor;
+  content: "";
+  height: 6px;
+  transform: rotate(-45deg);
+  transition: transform 0.15s ease;
+  width: 6px;
+}
+
+.tool-checksum[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.tool-checksum summary:hover {
+  color: var(--brand-pink);
+}
+
+.tool-checksum[open] summary {
+  margin-bottom: 8px;
+}
+
+.tool-checksum-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.tool-checksum code {
+  font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.tool-checksum-value {
+  background-color: #f6f6f8;
+  border-radius: 3px;
+  color: var(--charcoal);
+  flex: 0 1 auto;
+  padding: 3px 6px;
+}
+
+.tool-checksum-copy {
+  background-color: transparent;
+  border: 1px solid rgba(27, 35, 41, 0.3);
+  border-radius: 3px;
+  color: var(--charcoal);
+  cursor: pointer;
+  flex: none;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+}
+
+.tool-checksum-copy:hover {
+  background-color: var(--charcoal);
+  border-color: var(--charcoal);
+  color: #ffffff;
+}
+
+.tool-panel .tool-checksum-help {
+  font-size: 12px;
+  margin-top: 8px;
+}
+
 .tool-credits {
   display: flex;
   flex-direction: column;
@@ -1182,7 +1229,6 @@ html {
   display: none;
 }
 
-/* The placeholder line only shows while the list is empty */
 .tool-credits:not(:empty) + .tool-credits-empty {
   display: none;
 }
@@ -1218,8 +1264,6 @@ html {
   line-height: 1.4;
   margin-top: 2px;
 }
-
-/* Footer: dark blue gradient band with a blue glow, echoing the hero */
 
 footer {
   background:
@@ -1280,7 +1324,6 @@ footer p {
   padding-top: 16px;
 }
 
-/* Short screens (e.g. 1366x768 laptops): tighten so the cards stay above the fold */
 @media (max-height: 720px) and (min-width: 901px) {
   .hero-content {
     padding-top: 20px;
